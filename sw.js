@@ -1,5 +1,5 @@
-const CACHE='gate-compass-v5.1';
-const ASSETS=['./','./index.html','./styles.css','./model.js','./app.js','./cloud-config.js?v=5','./cloud-core.js','./cloud-api.js?v=5','./cloud.js','./email-setup.html','./privacy.html','./manifest.webmanifest','./icon.png','./icon-512.png'];
+const CACHE='gate-compass-v6';
+const ASSETS=['./','./index.html','./styles.css','./model.js','./app.js','./cloud-config.js?v=5','./cloud-core.js','./cloud-api.js?v=6','./cloud.js?v=6','./email-setup.html','./privacy.html','./manifest.webmanifest','./icon.png','./icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)));self.skipWaiting()});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('gate-compass-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||new URL(e.request.url).origin!==self.location.origin)return;e.respondWith(fetch(e.request).then(response=>{if(response.ok){const copy=response.clone();caches.open(CACHE).then(c=>c.put(e.request,copy))}return response}).catch(()=>caches.match(e.request).then(r=>r||(e.request.mode==='navigate'?caches.match('./index.html'):Response.error()))))});

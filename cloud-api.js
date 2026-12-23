@@ -17,12 +17,15 @@ function make(config,SDK){
  async function send(email){
   if(!validEmail(email))throw Error('Enter a valid email address.');
   const t=await auth.createEmailToken({userId:SDK.ID.unique(),email});
-  const tokenId=t.$id||t.userId;if(!ident(tokenId))throw Error('Email service did not confirm a code.');
+  const tokenId=t.userId||t.$id;if(!ident(tokenId))throw Error('Email service did not confirm a code.');
   return tokenId;
  }
  async function verify(tokenId,secret){
   if(!ident(tokenId)||!/^\d{6}$/.test(secret))throw Error('Enter the six-digit code.');
-  await auth.createSession({tokenId,secret});
+  // Web SDK 29.x expects the legacy userId parameter (the OTP token ID).
+  // SDK 30.x renamed this argument to tokenId. Keep the contract pinned to 29.0.0.
+  try{await auth.createSession({userId:tokenId,secret});}
+  catch(e){if(/missing required parameter/i.test(e?.message||''))throw Error('Email verification client configuration error. Contact the website owner.');throw e;}
   return identity();
  }
  async function identity(){
