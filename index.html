@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#112b36"><meta name="description" content="Plan, study, revise and track your GATE preparation in one private workspace.">
+<title>GATE Compass | Your study workspace</title>
+<link rel="icon" href="./icon.png"><link rel="manifest" href="./manifest.webmanifest"><link rel="stylesheet" href="./styles.css">
+<script defer src="./model.js"></script><script defer src="./cloud-config.js"></script><script defer src="./cloud-core.js"></script><script defer src="./cloud-api.js"></script><script defer src="./cloud.js"></script><script defer src="./app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="shell">
+<aside class="sidebar" aria-label="Main navigation">
+<a href="#dashboard" class="brand"><span class="brandmark">✦</span><span>GATE<span class="accent">Compass</span><small>STUDY WORKSPACE</small></span></a>
+<nav id="nav"></nav>
+<div class="sidebar-bottom"><div class="side-tip"><span>✧</span><strong>Small steps. Big rank.</strong><p>Consistency beats intensity.</p></div><div id="profile-side"></div></div>
+</aside>
+<div class="workspace">
+<header class="topbar"><div class="top-title"><span id="breadcrumb">Overview</span><small id="today-label"></small></div><div class="top-actions"><button class="btn compact sync-top" type="button" id="sync-status-top" data-nav="cloud" aria-label="Email account and sync status">Sign in</button><button class="icon-btn" data-action="theme" aria-label="Toggle dark mode" title="Toggle dark mode">☾</button><button class="btn primary compact" data-action="session">＋ Log study</button></div></header>
+<main id="main" tabindex="-1"></main>
+<footer>GATE Compass <span>•</span> Built for consistent preparation <span>•</span> Local progress · automatic account sync</footer>
+</div></div>
+<dialog id="dialog"><div id="dialog-content"></div></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<noscript>Enable JavaScript to use GATE Compass.</noscript>
+</body></html>
