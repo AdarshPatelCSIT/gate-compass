@@ -1,4 +1,4 @@
-const CACHE='gate-compass-v4';
+const CACHE='gate-compass-v5';
 const ASSETS=['./','./index.html','./styles.css','./model.js','./app.js','./cloud-config.js','./cloud-core.js','./cloud-api.js','./cloud.js','./email-setup.html','./privacy.html','./manifest.webmanifest','./icon.png','./icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)));self.skipWaiting()});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('gate-compass-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));

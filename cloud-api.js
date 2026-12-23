@@ -27,8 +27,8 @@ function make(config,SDK){
  }
  async function identity(){
   const u=await auth.get();
-  if(!ident(u.$id)||!validEmail(u.email))throw Error('Account identity could not be verified.');
-  // Every enabled sign-in method must be email OTP; console guide disables other methods.
+  if(!ident(u.$id)||!validEmail(u.email)||u.emailVerification!==true)throw Error('A verified email account is required.');
+  // The server separately restricts row creation to verified users.
   return {sub:u.$id,email:u.email};
  }
  const signout=()=>auth.deleteSession({sessionId:'current'});
